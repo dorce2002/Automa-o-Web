@@ -43,6 +43,6 @@ describe('Funcionalidade: Checkout', () => {
 
     it('Cancelar checkout', () => {
         cy.get('[data-test="cancel"]').click();
-        cy.url().should('include', '/inventory.html');
+        cy.url().should('include', '/cart.html');
     });
 });

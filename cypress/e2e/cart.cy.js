@@ -25,10 +25,12 @@ describe('Funcionalidade: Carrinho', () => {
     });
 
     it('Remover produto do carrinho', () => {
-        cy.get('[data-test="add-to-cart-sauce-labs-backpack"]').click();
-        cy.get('[data-test="remove-sauce-labs-backpack"]').click();
-        cy.get('.shopping_cart_badge').should('not.exist');
-    });
+    cy.get('[data-test="add-to-cart-sauce-labs-backpack"]').click();
+    cy.get('.shopping_cart_link').click();
+    cy.get('[data-test="remove-sauce-labs-backpack"]').click();
+    cy.get('.cart_item').should('not.exist');
+    cy.get('.shopping_cart_badge').should('not.exist');
+});
 
     it('Visualizar carrinho', () => {
         cy.get('[data-test="add-to-cart-sauce-labs-backpack"]').click();
